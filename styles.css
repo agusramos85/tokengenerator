@@ -77,6 +77,27 @@ textarea {
   gap: 12px;
 }
 
+.network-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.network-picker select {
+  min-height: 42px;
+  padding: 0 34px 0 14px;
+  border: 1px solid rgba(22, 33, 30, 0.18);
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(250, 249, 246, 0.72);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .language-switcher {
   display: inline-flex;
   padding: 3px;
@@ -721,6 +742,15 @@ footer p {
 
   .header-actions {
     gap: 8px;
+  }
+
+  .network-picker > span {
+    display: none;
+  }
+
+  .network-picker select {
+    max-width: 136px;
+    padding: 0 26px 0 12px;
   }
 
   .wallet-button {

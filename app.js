@@ -28,6 +28,44 @@ const NATIVE_SYMBOLS = {
   84532: "ETH",
 };
 
+const CHAIN_PARAMS = {
+  1: {
+    chainName: "Ethereum",
+    rpcUrls: ["https://eth.llamarpc.com"],
+    blockExplorerUrls: ["https://etherscan.io"],
+  },
+  10: {
+    chainName: "Optimism",
+    rpcUrls: ["https://optimism-rpc.publicnode.com"],
+    blockExplorerUrls: ["https://optimistic.etherscan.io"],
+  },
+  137: {
+    chainName: "Polygon",
+    rpcUrls: ["https://polygon-rpc.com"],
+    blockExplorerUrls: ["https://polygonscan.com"],
+  },
+  42161: {
+    chainName: "Arbitrum",
+    rpcUrls: ["https://arb1.arbitrum.io/rpc"],
+    blockExplorerUrls: ["https://arbiscan.io"],
+  },
+  8453: {
+    chainName: "Base",
+    rpcUrls: ["https://mainnet.base.org"],
+    blockExplorerUrls: ["https://basescan.org"],
+  },
+  11155111: {
+    chainName: "Sepolia",
+    rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
+    blockExplorerUrls: ["https://sepolia.etherscan.io"],
+  },
+  84532: {
+    chainName: "Base Sepolia",
+    rpcUrls: ["https://sepolia.base.org"],
+    blockExplorerUrls: ["https://sepolia.basescan.org"],
+  },
+};
+
 const DEPLOYMENT_FEE = "0.01";
 const DEPLOYMENT_FEE_RECIPIENT =
   "0x6e160247f8B1F879C7B4f826568a450Bd6DfdAE7";
@@ -132,7 +170,9 @@ const translations = {
     no_wallet:
       "No injected wallet found. Install a browser wallet to continue.",
     opening_wallet: "Opening your wallet…",
+    switching_network: "Switching network…",
     wallet_connection_failed: "Wallet connection failed.",
+    network_switch_failed: "Could not switch networks.",
     artifact_load_error: "Could not load the token contract artifact.",
     invalid_basic:
       "Enter a token name, symbol, supply and decimal configuration.",
@@ -248,7 +288,9 @@ const translations = {
     no_wallet:
       "No se encontró una billetera inyectada. Instala una billetera de navegador.",
     opening_wallet: "Abriendo tu billetera…",
+    switching_network: "Cambiando de red…",
     wallet_connection_failed: "No se pudo conectar la billetera.",
+    network_switch_failed: "No se pudo cambiar de red.",
     artifact_load_error:
       "No se pudo cargar el artefacto del contrato del token.",
     invalid_basic:
@@ -272,6 +314,7 @@ const state = {
   signer: null,
   account: null,
   chainId: null,
+  requestedChainId: 1,
   artifact: null,
   language: "en",
   currentStep: 1,
@@ -282,6 +325,7 @@ const elements = {
   walletLabel: document.querySelector("#walletLabel"),
   chainBadge: document.querySelector("#chainBadge"),
   chainLabel: document.querySelector("#chainLabel"),
+  networkSelect: document.querySelector("#networkSelect"),
   tokenName: document.querySelector("#tokenName"),
   tokenSymbol: document.querySelector("#tokenSymbol"),
   initialSupply: document.querySelector("#initialSupply"),
@@ -523,6 +567,10 @@ async function loadArtifact() {
 }
 
 async function updateWalletUi() {
+  elements.networkSelect.value = String(
+    state.chainId || state.requestedChainId,
+  );
+
   if (!state.account) {
     elements.walletLabel.textContent = t("connect_wallet");
     elements.chainLabel.textContent = t("wallet_not_connected");
@@ -559,6 +607,7 @@ async function connectWallet() {
     await state.provider.send("eth_requestAccounts", []);
     state.signer = await state.provider.getSigner();
     state.account = await state.signer.getAddress();
+    await switchNetwork(state.requestedChainId);
     state.chainId = Number((await state.provider.getNetwork()).chainId);
     await updateWalletUi();
     setStatus("");
@@ -584,6 +633,45 @@ async function handleAccountsChanged(accounts) {
 
 async function handleChainChanged(chainIdHex) {
   state.chainId = Number.parseInt(chainIdHex, 16);
+  state.requestedChainId = state.chainId;
+  await updateWalletUi();
+}
+
+async function switchNetwork(chainId) {
+  if (!state.provider) {
+    state.chainId = chainId;
+    state.requestedChainId = chainId;
+    await updateWalletUi();
+    return;
+  }
+
+  const chainIdHex = `0x${chainId.toString(16)}`;
+  try {
+    await state.provider.send("wallet_switchEthereumChain", [
+      { chainId: chainIdHex },
+    ]);
+  } catch (error) {
+    if (error.code !== 4902) throw error;
+    const params = CHAIN_PARAMS[chainId];
+    if (!params) throw error;
+
+    await state.provider.send("wallet_addEthereumChain", [
+      {
+        chainId: chainIdHex,
+        chainName: params.chainName,
+        nativeCurrency: {
+          name: chainId === 137 ? "POL" : "Ether",
+          symbol: NATIVE_SYMBOLS[chainId],
+          decimals: 18,
+        },
+        rpcUrls: params.rpcUrls,
+        blockExplorerUrls: params.blockExplorerUrls,
+      },
+    ]);
+  }
+
+  state.chainId = chainId;
+  state.requestedChainId = chainId;
   await updateWalletUi();
 }
 
@@ -597,6 +685,20 @@ async function deployToken(event) {
   if (!state.account || !state.signer) {
     await connectWallet();
     if (!state.account) return;
+  }
+
+  if (state.chainId !== state.requestedChainId) {
+    try {
+      await switchNetwork(state.requestedChainId);
+    } catch (error) {
+      setStatus(
+        error.shortMessage ||
+          error.message ||
+          t("network_switch_failed"),
+        true,
+      );
+      return;
+    }
   }
 
   if (![1, 2, 3].every(validateStep)) return;
@@ -678,6 +780,29 @@ async function deployToken(event) {
 }
 
 elements.connectWallet.addEventListener("click", connectWallet);
+elements.networkSelect.addEventListener("change", async () => {
+  const chainId = Number(elements.networkSelect.value);
+  state.requestedChainId = chainId;
+
+  if (!state.account || !state.provider) {
+    state.chainId = chainId;
+    await updateWalletUi();
+    return;
+  }
+
+  try {
+    setStatus(t("switching_network"));
+    await switchNetwork(chainId);
+    setStatus("");
+  } catch (error) {
+    setStatus(
+      error.shortMessage ||
+        error.message ||
+        t("network_switch_failed"),
+      true,
+    );
+  }
+});
 elements.tokenSymbol.addEventListener("input", updateSymbol);
 elements.tokenName.addEventListener("input", updateReview);
 elements.initialSupply.addEventListener("input", updateReview);

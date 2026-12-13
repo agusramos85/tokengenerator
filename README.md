@@ -15,6 +15,7 @@ A standalone EVM/ERC-20 token generator with no spending cap.
 - Optional whitelist restrictions
 - Optional reflection rewards
 - English and Spanish interface
+- Network selector for Ethereum, Optimism, Polygon, Arbitrum, Base and testnets
 - Fixed 0.01 native-currency deployment fee
 
 All advanced feature choices and core token parameters are embedded at

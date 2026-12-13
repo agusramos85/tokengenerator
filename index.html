@@ -28,6 +28,18 @@
           <button type="button" data-language="en" aria-pressed="true">EN</button>
           <button type="button" data-language="es" aria-pressed="false">ES</button>
         </div>
+        <label class="network-picker">
+          <span data-i18n="network">Network</span>
+          <select id="networkSelect" aria-label="Network" data-i18n-aria="network">
+            <option value="1">Ethereum</option>
+            <option value="10">Optimism</option>
+            <option value="137">Polygon</option>
+            <option value="42161">Arbitrum</option>
+            <option value="8453">Base</option>
+            <option value="11155111">Sepolia</option>
+            <option value="84532">Base Sepolia</option>
+          </select>
+        </label>
         <button class="wallet-button" id="connectWallet" type="button">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="walletLabel" data-i18n="connect_wallet">Connect wallet</span>
