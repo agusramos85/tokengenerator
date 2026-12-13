@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      id="metaDescription"
+      name="description"
+      content="Create and deploy a custom ERC-20 token without code."
+    />
+    <title id="pageTitle">ERC-20 Token Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="TokenForge home" data-i18n-aria="brand_home">
+        <span class="brand-mark" aria-hidden="true">TF</span>
+        <span>TokenForge</span>
+      </a>
+      <div class="header-actions">
+        <div class="language-switcher" aria-label="Language" data-i18n-aria="language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="wallet-button" id="connectWallet" type="button">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="walletLabel" data-i18n="connect_wallet">Connect wallet</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow" data-i18n="eyebrow">ERC-20 deployment studio</p>
+        <h1>
+          <span data-i18n="hero_title">Create your token in</span>
+          <em data-i18n="hero_emphasis">five minutes.</em>
+        </h1>
+        <p class="hero-copy" data-i18n="hero_copy">
+          Configure a custom ERC-20 token, choose its advanced features, and
+          deploy it directly to your connected wallet.
+        </p>
+      </section>
+
+      <section class="generator" aria-label="Token generator" data-i18n-aria="generator_label">
+        <aside class="side-panel">
+          <div>
+            <p class="panel-kicker" data-i18n="launch_your_token">Launch your token</p>
+            <h2 data-i18n="side_title">Four steps to a live ERC-20.</h2>
+          </div>
+
+          <ol class="step-nav" id="stepNav">
+            <li class="active" data-step="1">
+              <span>01</span>
+              <div>
+                <strong data-i18n="step_basic_title">Basic info</strong>
+                <small data-i18n="step_basic_copy">Name, symbol and supply</small>
+              </div>
+            </li>
+            <li data-step="2">
+              <span>02</span>
+              <div>
+                <strong data-i18n="step_social_title">Social & logo</strong>
+                <small data-i18n="step_social_copy">Project metadata</small>
+              </div>
+            </li>
+            <li data-step="3">
+              <span>03</span>
+              <div>
+                <strong data-i18n="step_features_title">Features</strong>
+                <small data-i18n="step_features_copy">Advanced token behavior</small>
+              </div>
+            </li>
+            <li data-step="4">
+              <span>04</span>
+              <div>
+                <strong data-i18n="step_deploy_title">Review & deploy</strong>
+                <small data-i18n="step_deploy_copy">Confirm and deploy</small>
+              </div>
+            </li>
+          </ol>
+
+          <div class="side-note">
+            <span aria-hidden="true">◎</span>
+            <p>
+              <strong data-i18n="test_network_title">Use a test network</strong>
+              <span data-i18n="test_network_copy">Test your token before using real funds.</span>
+            </p>
+          </div>
+        </aside>
+
+        <form class="token-form" id="tokenForm">
+          <section class="form-step active" data-form-step="1">
+            <div class="step-heading">
+              <div>
+                <p class="panel-kicker" data-i18n="step_one">Step 1 of 4</p>
+                <h2 data-i18n="basic_info">Basic information</h2>
+              </div>
+              <span class="chain-badge" id="chainBadge">
+                <span aria-hidden="true"></span>
+                <span id="chainLabel" data-i18n="wallet_not_connected">Wallet not connected</span>
+              </span>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span data-i18n="token_name">Token name</span>
+                <input
+                  id="tokenName"
+                  type="text"
+                  maxlength="50"
+                  placeholder="e.g. Acme Token"
+                  data-i18n-placeholder="token_name_placeholder"
+                  required
+                />
+                <small data-i18n="token_name_help">Full display name, 3–50 characters.</small>
+              </label>
+              <label class="field">
+                <span data-i18n="token_symbol">Token symbol</span>
+                <input
+                  id="tokenSymbol"
+                  type="text"
+                  maxlength="10"
+                  placeholder="e.g. ACM"
+                  data-i18n-placeholder="token_symbol_placeholder"
+                  required
+                />
+                <small data-i18n="token_symbol_help">A short uppercase ticker.</small>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span data-i18n="initial_supply">Initial supply</span>
+                <div class="input-with-unit">
+                  <input
+                    id="initialSupply"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="1000000"
+                    data-i18n-placeholder="supply_placeholder"
+                    required
+                  />
+                  <span id="supplySymbol">TOK</span>
+                </div>
+                <small data-i18n="initial_supply_help">Minted to your connected wallet.</small>
+              </label>
+              <label class="field">
+                <span data-i18n="decimals">Decimals</span>
+                <select id="decimals">
+                  <option value="0">0 — whole units</option>
+                  <option value="2">2 — cents</option>
+                  <option value="4">4 — high precision</option>
+                  <option value="6">6 — common</option>
+                  <option value="8">8 — Bitcoin-style</option>
+                  <option value="18" selected>18 — standard</option>
+                </select>
+                <small data-i18n="decimals_help">18 decimals is recommended.</small>
+              </label>
+            </div>
+
+            <label class="field">
+              <span data-i18n="description">Token description</span>
+              <textarea
+                id="description"
+                maxlength="500"
+                rows="4"
+                placeholder="Describe your token..."
+                data-i18n-placeholder="description_placeholder"
+              ></textarea>
+              <small data-i18n="description_help">Optional metadata stored by the contract.</small>
+            </label>
+          </section>
+
+          <section class="form-step" data-form-step="2" hidden>
+            <div class="step-heading">
+              <div>
+                <p class="panel-kicker" data-i18n="step_two">Step 2 of 4</p>
+                <h2 data-i18n="social_logo">Social links & logo</h2>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span data-i18n="website">Website</span>
+                <input id="website" type="url" placeholder="https://example.com" />
+              </label>
+              <label class="field">
+                <span data-i18n="twitter">Twitter / X</span>
+                <input id="twitter" type="url" placeholder="https://x.com/example" />
+              </label>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span data-i18n="telegram">Telegram</span>
+                <input id="telegram" type="url" placeholder="https://t.me/example" />
+              </label>
+              <label class="field">
+                <span data-i18n="discord">Discord</span>
+                <input id="discord" type="url" placeholder="https://discord.gg/example" />
+              </label>
+            </div>
+            <label class="field">
+              <span data-i18n="logo_uri">Token logo URL</span>
+              <input id="logoUri" type="url" placeholder="https://example.com/logo.png" />
+              <small data-i18n="logo_help">Use a public PNG, JPG, SVG or WebP URL.</small>
+            </label>
+          </section>
+
+          <section class="form-step" data-form-step="3" hidden>
+            <div class="step-heading">
+              <div>
+                <p class="panel-kicker" data-i18n="step_three">Step 3 of 4</p>
+                <h2 data-i18n="advanced_features">Advanced features</h2>
+              </div>
+            </div>
+
+            <div class="feature-grid">
+              <label class="feature-card">
+                <input type="checkbox" id="mintable" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="mintable">Mintable</strong>
+                  <small data-i18n="mintable_help">Owner can create additional tokens.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="burnable" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="burnable">Burnable</strong>
+                  <small data-i18n="burnable_help">Holders can permanently destroy tokens.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="pausable" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="pausable">Pausable</strong>
+                  <small data-i18n="pausable_help">Owner can pause and resume transfers.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="blacklist" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="blacklist">Blacklist</strong>
+                  <small data-i18n="blacklist_help">Block selected addresses.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="maxTransaction" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="max_transaction">Max transaction</strong>
+                  <small data-i18n="max_transaction_help">Limit each outgoing transfer.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="transferFee" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="transfer_fee">Transfer fee</strong>
+                  <small data-i18n="transfer_fee_help">Charge a fee on each transfer.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="whitelist" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="whitelist">Whitelist</strong>
+                  <small data-i18n="whitelist_help">Restrict transfers to approved addresses.</small>
+                </span>
+              </label>
+              <label class="feature-card">
+                <input type="checkbox" id="reflection" />
+                <span class="feature-toggle"></span>
+                <span>
+                  <strong data-i18n="reflection">Reflection rewards</strong>
+                  <small data-i18n="reflection_help">Share a fee with token holders.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="feature-settings">
+              <label class="field conditional-setting" id="maxTxSetting" hidden>
+                <span data-i18n="max_transaction_amount">Max transaction amount</span>
+                <div class="input-with-unit">
+                  <input id="maxTransactionAmount" type="number" min="0" step="any" placeholder="1000" />
+                  <span id="maxTxSymbol">TOK</span>
+                </div>
+              </label>
+              <label class="field conditional-setting" id="transferFeeSetting" hidden>
+                <span data-i18n="transfer_fee_percentage">Transfer fee percentage</span>
+                <div class="input-with-unit">
+                  <input id="transferFeePercent" type="number" min="0" max="10" step="0.01" placeholder="1" />
+                  <span>%</span>
+                </div>
+              </label>
+              <label class="field conditional-setting" id="feeRecipientSetting" hidden>
+                <span data-i18n="fee_recipient">Fee recipient</span>
+                <input id="feeRecipient" type="text" placeholder="0x..." />
+              </label>
+              <label class="field conditional-setting" id="reflectionSetting" hidden>
+                <span data-i18n="reflection_percentage">Reflection fee percentage</span>
+                <div class="input-with-unit">
+                  <input id="reflectionPercent" type="number" min="0" max="10" step="0.01" placeholder="2" />
+                  <span>%</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step" data-form-step="4" hidden>
+            <div class="step-heading">
+              <div>
+                <p class="panel-kicker" data-i18n="step_four">Step 4 of 4</p>
+                <h2 data-i18n="review_deploy">Review & deploy</h2>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div>
+                <span data-i18n="token">Token</span>
+                <strong id="reviewToken">—</strong>
+              </div>
+              <div>
+                <span data-i18n="supply_decimals">Supply & decimals</span>
+                <strong id="reviewSupply">—</strong>
+              </div>
+              <div>
+                <span data-i18n="network">Network</span>
+                <strong id="reviewNetwork" data-i18n="connect_wallet">Connect wallet</strong>
+              </div>
+              <div>
+                <span data-i18n="owner">Owner</span>
+                <strong id="reviewOwner" data-i18n="not_connected">Not connected</strong>
+              </div>
+              <div>
+                <span data-i18n="features">Features</span>
+                <strong id="reviewFeatures">—</strong>
+              </div>
+              <div>
+                <span data-i18n="deployment_fee">Deployment fee</span>
+                <strong id="reviewFee">0.01 ETH</strong>
+              </div>
+            </div>
+
+            <div class="deploy-warning">
+              <strong data-i18n="immutable_title">Deployment is immutable</strong>
+              <p data-i18n="immutable_copy">
+                Advanced features and core parameters cannot be changed after deployment.
+              </p>
+            </div>
+
+            <button class="deploy-button" id="deployButton" type="submit" disabled>
+              <span id="deployLabel" data-i18n="connect_wallet_to_deploy">Connect wallet to deploy</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="result" id="result" hidden>
+              <span class="result-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong data-i18n="token_deployed">Token deployed</strong>
+                <p id="resultAddress"></p>
+                <a id="explorerLink" href="#" target="_blank" rel="noreferrer">
+                  <span data-i18n="view_explorer">View on explorer</span> ↗
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-navigation">
+            <button type="button" id="backButton" hidden>
+              <span aria-hidden="true">←</span>
+              <span data-i18n="back">Back</span>
+            </button>
+            <button type="button" id="nextButton">
+              <span data-i18n="continue">Continue</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footer_tagline">TokenForge · Deploy responsibly</p>
+      <p data-i18n="footer_audit">Smart contracts are not independently audited.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
