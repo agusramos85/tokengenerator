@@ -68,7 +68,7 @@ const CHAIN_PARAMS = {
 
 const DEPLOYMENT_FEE = "0.01";
 const DEPLOYMENT_FEE_RECIPIENT =
-  "0x6e160247f8B1F879C7B4f826568a450Bd6DfdAE7";
+  "0x3cAAaf2889E99A10f798Af45BDff6eD8e0a986ca";
 
 const translations = {
   en: {
