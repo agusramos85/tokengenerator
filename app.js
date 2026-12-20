@@ -68,7 +68,7 @@ const CHAIN_PARAMS = {
 
 const DEPLOYMENT_FEE = "0.01";
 const DEPLOYMENT_FEE_RECIPIENT =
-  "0x3cAAaf2889E99A10f798Af45BDff6eD8e0a986ca";
+  "0x48722199cc710353cA45AA67a0334EDB88D3c297";
 
 const translations = {
   en: {
@@ -82,6 +82,8 @@ const translations = {
     hero_emphasis: "five minutes.",
     hero_copy:
       "Configure a custom ERC-20 token, choose its advanced features, and deploy it directly to your connected wallet.",
+    deployment_price_label: "Deployment price",
+    deployment_price_note: "One fixed fee per token deployment.",
     generator_label: "Token generator",
     launch_your_token: "Launch your token",
     side_title: "Four steps to a live ERC-20.",
@@ -199,6 +201,8 @@ const translations = {
     hero_emphasis: "cinco minutos.",
     hero_copy:
       "Configura un token ERC-20 personalizado, elige sus funciones avanzadas y despliega directamente en tu billetera.",
+    deployment_price_label: "Precio de despliegue",
+    deployment_price_note: "Una tarifa fija por cada despliegue.",
     generator_label: "Generador de tokens",
     launch_your_token: "Lanza tu token",
     side_title: "Cuatro pasos para tener un ERC-20 activo.",
@@ -360,6 +364,7 @@ const elements = {
   reviewOwner: document.querySelector("#reviewOwner"),
   reviewFeatures: document.querySelector("#reviewFeatures"),
   reviewFee: document.querySelector("#reviewFee"),
+  deploymentPriceValue: document.querySelector("#deploymentPriceValue"),
   deployButton: document.querySelector("#deployButton"),
   deployLabel: document.querySelector("#deployLabel"),
   backButton: document.querySelector("#backButton"),
@@ -468,6 +473,10 @@ function updateReview() {
   const decimals = elements.decimals.value;
   const nativeSymbol =
     NATIVE_SYMBOLS[state.chainId] || t("native_currency");
+  const feeValue = t("fee_value", {
+    fee: DEPLOYMENT_FEE,
+    symbol: nativeSymbol,
+  });
 
   elements.reviewToken.textContent =
     name && symbol ? `${name} (${symbol})` : "—";
@@ -476,10 +485,8 @@ function updateReview() {
       ? `${supply} · ${decimals} ${state.language === "es" ? "decimales" : "decimals"}`
       : "—";
   elements.reviewFeatures.textContent = selectedFeatureNames();
-  elements.reviewFee.textContent = t("fee_value", {
-    fee: DEPLOYMENT_FEE,
-    symbol: nativeSymbol,
-  });
+  elements.reviewFee.textContent = feeValue;
+  elements.deploymentPriceValue.textContent = feeValue;
 }
 
 function showStep(step) {
