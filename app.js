@@ -84,6 +84,19 @@ const translations = {
       "Configure a custom ERC-20 token, choose its advanced features, and deploy it directly to your connected wallet.",
     deployment_price_label: "Deployment price",
     deployment_price_note: "One fixed fee per token deployment.",
+    process_kicker: "How it works",
+    process_title: "Deploy your token in 3 simple steps",
+    process_copy:
+      "No coding required. Configure your token, connect your wallet, and deploy.",
+    process_configure_title: "Configure your token",
+    process_configure_copy:
+      "Add your token name, symbol, supply, decimals and optional features.",
+    process_connect_title: "Connect & confirm",
+    process_connect_copy:
+      "Connect your wallet, choose a network and review the deployment fee.",
+    process_deploy_title: "Deploy to the blockchain",
+    process_deploy_copy:
+      "Confirm the transaction and receive your deployed token contract.",
     generator_label: "Token generator",
     launch_your_token: "Launch your token",
     side_title: "Four steps to a live ERC-20.",
@@ -165,6 +178,14 @@ const translations = {
     continue: "Continue",
     footer_tagline: "TokenForge · Deploy responsibly",
     footer_audit: "Smart contracts are not independently audited.",
+    disclaimer_kicker: "Important information",
+    disclaimer_title: "Before you deploy",
+    disclaimer_immutable:
+      "Deployment is permanent. Token parameters and advanced features cannot be changed after deployment.",
+    disclaimer_wallet:
+      "You are responsible for your wallet, private keys, network selection and transaction fees.",
+    disclaimer_audit:
+      "This contract template has not been independently audited. Test on a test network before using real funds.",
     no_features: "Standard ERC-20",
     chain: "Chain {chainId}",
     native_currency: "native currency",
@@ -203,6 +224,19 @@ const translations = {
       "Configura un token ERC-20 personalizado, elige sus funciones avanzadas y despliega directamente en tu billetera.",
     deployment_price_label: "Precio de despliegue",
     deployment_price_note: "Una tarifa fija por cada despliegue.",
+    process_kicker: "Cómo funciona",
+    process_title: "Despliega tu token en 3 pasos simples",
+    process_copy:
+      "Sin código. Configura tu token, conecta tu billetera y despliega.",
+    process_configure_title: "Configura tu token",
+    process_configure_copy:
+      "Añade el nombre, símbolo, suministro, decimales y funciones opcionales.",
+    process_connect_title: "Conecta y confirma",
+    process_connect_copy:
+      "Conecta tu billetera, elige una red y revisa la tarifa de despliegue.",
+    process_deploy_title: "Despliega en la blockchain",
+    process_deploy_copy:
+      "Confirma la transacción y recibe el contrato de tu token desplegado.",
     generator_label: "Generador de tokens",
     launch_your_token: "Lanza tu token",
     side_title: "Cuatro pasos para tener un ERC-20 activo.",
@@ -285,6 +319,14 @@ const translations = {
     footer_tagline: "TokenForge · Despliega responsablemente",
     footer_audit:
       "Los contratos inteligentes no han sido auditados de forma independiente.",
+    disclaimer_kicker: "Información importante",
+    disclaimer_title: "Antes de desplegar",
+    disclaimer_immutable:
+      "El despliegue es permanente. Los parámetros y las funciones avanzadas no se pueden cambiar después.",
+    disclaimer_wallet:
+      "Eres responsable de tu billetera, claves privadas, red seleccionada y tarifas de transacción.",
+    disclaimer_audit:
+      "Esta plantilla no ha sido auditada de forma independiente. Prueba en una red de prueba antes de usar fondos reales.",
     no_features: "ERC-20 estándar",
     chain: "Cadena {chainId}",
     native_currency: "moneda nativa",
