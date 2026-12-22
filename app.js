@@ -6,6 +6,7 @@ const CHAIN_NAMES = {
   8453: "Base",
   11155111: "Sepolia",
   84532: "Base Sepolia",
+  6343: "MegaETH Testnet",
 };
 
 const EXPLORERS = {
@@ -16,6 +17,7 @@ const EXPLORERS = {
   8453: "https://basescan.org",
   11155111: "https://sepolia.etherscan.io",
   84532: "https://sepolia.basescan.org",
+  6343: "https://testnet-mega.etherscan.io",
 };
 
 const NATIVE_SYMBOLS = {
@@ -26,6 +28,7 @@ const NATIVE_SYMBOLS = {
   8453: "ETH",
   11155111: "ETH",
   84532: "ETH",
+  6343: "ETH",
 };
 
 const CHAIN_PARAMS = {
@@ -63,6 +66,11 @@ const CHAIN_PARAMS = {
     chainName: "Base Sepolia",
     rpcUrls: ["https://sepolia.base.org"],
     blockExplorerUrls: ["https://sepolia.basescan.org"],
+  },
+  6343: {
+    chainName: "MegaETH Testnet",
+    rpcUrls: ["https://carrot.megaeth.com/rpc"],
+    blockExplorerUrls: ["https://testnet-mega.etherscan.io"],
   },
 };
 
